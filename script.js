@@ -24,8 +24,9 @@ divElement.appendChild(segunElement);
 document.body.appendChild(labelElement);
 document.body.appendChild(inputElement);
 
-let fechaEscogida = new Date('2026/05/06'); //fecha de cumpleaños de ejemplo
+const fechaEscogida = new Date('2026/05/06'); //fecha de cumpleaños de ejemplo
 inputElement.value = fechaEscogida;
+
 
 inputElement.addEventListener("change", (e) => {
     fechaEscogida = new Date(e.target.value);
@@ -35,8 +36,7 @@ inputElement.addEventListener("change", (e) => {
 function mostrarFecha() {
     const ahora = new Date();
     const fin = fechaEscogida;
-    ahora.setHours(0, 0, 0, 0);
-    fin.setHours(0, 0, 0, 0);
+
 
     if (fin <= ahora) {
         mesesElement.textContent = "0 meses";
@@ -48,11 +48,18 @@ function mostrarFecha() {
         return;
     }
     let difeFecha = fin - ahora;
-    let segundos = parseInt((difeFecha / 1000) % 60);
-    let minutos = parseInt((difeFecha / (1000 * 60)) % 60);
-    let horas = parseInt((difeFecha / (1000 * 60 * 60)) % 24);
-    let dias = parseInt((difeFecha / (1000 * 60 * 60 * 24)) % 30);
-    let meses = parseInt(difeFecha / (1000 * 60 * 60 * 24 * 30));
+
+    let totalSegunds = Math.floor(difeFecha / 1000); //me convierte la diferencia de tiempo(en milisgunds) a SEGUNDOS (1SEGUNDO = 1000milisegundos)
+    let segundos = totalSegunds % 60; //saca el resto de los sgunds que NO completan 1Min
+    let totalMin = Math.floor(totalSegunds / 60); //convierte  el total de segundos a min (1min = 60segunds)
+    let minutos = totalMin % 60;//saca el resto de min q NO completan 1Hora
+    let totalHors = Math.floor(totalMin / 60); //nos convierte el total de min a dias(1H = 60min)
+    let horas = totalHors % 24; //saca el resto de Horas q NO completan 1dia
+    let totalDias = Math.floor(totalHors / 24); //convierte el total de hrs a dias(1D = 24Hrs)
+    let dias = totalDias % 30;//saaca el resto de dias q NO completan un mes
+    let meses = Math.floor(totalDias / 30);//En este caso asumiendo que tenemos 30d convierte el total de dias a meses (1Mes = 30d)
+  
+
 
     mesesElement.textContent = `${meses} meses`;
     diasElement.textContent = `${dias} días`;
