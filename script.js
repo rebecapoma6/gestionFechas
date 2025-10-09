@@ -24,7 +24,7 @@ divElement.appendChild(segunElement);
 document.body.appendChild(labelElement);
 document.body.appendChild(inputElement);
 
-const fechaEscogida = new Date('2026/05/06'); //fecha de cumpleaños de ejemplo
+let fechaEscogida = new Date('2026/05/06'); //fecha de cumpleaños de ejemplo
 inputElement.value = fechaEscogida;
 
 
@@ -58,7 +58,7 @@ function mostrarFecha() {
     let totalDias = Math.floor(totalHors / 24); //convierte el total de hrs a dias(1D = 24Hrs)
     let dias = totalDias % 30;//saaca el resto de dias q NO completan un mes
     let meses = Math.floor(totalDias / 30);//En este caso asumiendo que tenemos 30d convierte el total de dias a meses (1Mes = 30d)
-  
+
 
 
     mesesElement.textContent = `${meses} meses`;
@@ -68,10 +68,12 @@ function mostrarFecha() {
     segunElement.textContent = `${segundos} segundos`;
 
 
-    let diasTotales = parseInt(difeFecha / (1000 * 60 * 60 * 24));
-    if (diasTotales > 30) {
+    const miliSegundosXdia = 1000 * 60 * 60 * 24; //(milisegundo*segundos*minutos*horas)
+    let diasTotales = Math.floor(difeFecha / miliSegundosXdia);
+
+    if (totalDias > 30) {
         divElement.style.color = "green";
-    } else if (diasTotales <= 30 && diasTotales > 7) {
+    } else if (totalDias <= 30 && totalDias > 7) {
         divElement.style.color = "orange";
     } else {
         divElement.style.color = "red";
