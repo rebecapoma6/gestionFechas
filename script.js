@@ -49,15 +49,17 @@ function mostrarFecha() {
     }
     let difeFecha = fin - ahora;
 
-    let totalSegunds = Math.floor(difeFecha / 1000); //me convierte la diferencia de tiempo(en milisgunds) a SEGUNDOS (1SEGUNDO = 1000milisegundos)
+    let totalSegunds = Math.floor(difeFecha / 1000); //me convierte la diferencia de tiempo(en milisgunds) a SEGUNDOS (1000milisegundos =1SEGUNDO)
     let segundos = totalSegunds % 60; //saca el resto de los sgunds que NO completan 1Min
-    let totalMin = Math.floor(totalSegunds / 60); //convierte  el total de segundos a min (1min = 60segunds)
+    let totalMin = Math.floor(totalSegunds / 60); //convierte  el total de segundos a min (60segunds = 1Min)
     let minutos = totalMin % 60;//saca el resto de min q NO completan 1Hora
-    let totalHors = Math.floor(totalMin / 60); //nos convierte el total de min a dias(1H = 60min)
+    let totalHors = Math.floor(totalMin / 60); //nos convierte el total de min a horas(60min = 1H)
     let horas = totalHors % 24; //saca el resto de Horas q NO completan 1dia
-    let totalDias = Math.floor(totalHors / 24); //convierte el total de hrs a dias(1D = 24Hrs)
-    let dias = totalDias % 30;//saaca el resto de dias q NO completan un mes
-    let meses = Math.floor(totalDias / 30);//En este caso asumiendo que tenemos 30d convierte el total de dias a meses (1Mes = 30d)
+    
+    const miliSegundosXdia = 1000 * 60 * 60 * 24; //(milisegundo*segundos*minutos*horas)
+    let diasTotales = Math.floor(difeFecha / miliSegundosXdia);
+    let meses = Math.floor(diasTotales / 30);//En este caso asumiendo que tenemos 30d convierte el total de dias a meses (1Mes = 30d)
+    let dias = diasTotales % 30;//saaca el resto de dias q NO completan un mes
 
 
 
@@ -66,14 +68,12 @@ function mostrarFecha() {
     horasElement.textContent = `${horas} horas`;
     minElement.textContent = `${minutos} minutos`;
     segunElement.textContent = `${segundos} segundos`;
+   
+    
 
-
-    const miliSegundosXdia = 1000 * 60 * 60 * 24; //(milisegundo*segundos*minutos*horas)
-    let diasTotales = Math.floor(difeFecha / miliSegundosXdia);
-
-    if (totalDias > 30) {
+    if (diasTotales > 30) {
         divElement.style.color = "green";
-    } else if (totalDias <= 30 && totalDias > 7) {
+    } else if (diasTotales <= 30 && diasTotales > 7) {
         divElement.style.color = "orange";
     } else {
         divElement.style.color = "red";
